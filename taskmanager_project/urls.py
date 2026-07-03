@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from tasks.views import async_status_check, task_list
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('status/', async_status_check, name='status_check')
 ]
