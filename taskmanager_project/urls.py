@@ -14,11 +14,13 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from os import name
 from django.contrib import admin
 from django.urls import path
 from tasks.views import async_status_check, task_list
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('status/', async_status_check, name='status_check')
+    path('status/', async_status_check, name='status_check'),
+    path('', task_list, name='task_list')
 ]
