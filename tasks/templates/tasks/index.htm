@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Task Manager</title>
+    <!-- Simple, zero-config CSS framework -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <h1>📝 Task Manager</h1>
+            <p>Built with Django, Postgres, and Docker</p>
+        </header>
+
+        <hr />
+
+        <!-- Form to Add a New Task -->
+        <section>
+            <h3>Add a New Task</h3>
+            <form method="POST" action="">
+                {% csrf_token %}
+                <fieldset role="group">
+                    <input type="text" name="title" placeholder="What needs to be done?" required />
+                    <input type="submit" value="Add Task" />
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Displaying the List of Tasks -->
+        <section>
+            <h3>Your Tasks</h3>
+            {% if tasks %}
+            <ul>
+                {% for task in tasks %}
+                <li style="list-style: none; margin-bottom: 10px;">
+                    <label>
+                        <input type="checkbox" {% if task.is_completed %}checked{% endif %} disabled />
+                        {% if task.is_completed %}
+                        <del>{{ task.title }}</del>
+                        {% else %}
+                        <strong>{{ task.title }}</strong>
+                        {% endif %}
+                    </label>
+                    <small style="display: block; color: gray; margin-left: 30px;">
+                        Added on: {{ task.created_at|date:"M d, Y H:i" }}
+                    </small>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="secondary">No tasks yet! Add one above or via the admin panel.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+
+</html>

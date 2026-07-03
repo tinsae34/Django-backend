@@ -4,9 +4,20 @@ from django.http import HttpResponse
 from .models import Task
 
 def task_list(request):
-    tasks = Task.objects.all()
-    return HttpResponse(f"<h1>Task Manager</h1><p>Total Tasks in Database: {tasks.count()}</p>")
-
+    # If the user clicked "Add Task" (submitted the form)
+    if request.method == 'POST':
+        task_title = request.POST.get('title')
+        if task_title:
+            # Create and save a new task directly into Postgres
+            Task.objects.create(title=task_title)
+        return redirect('task_list') # Reload the page cleanly
+        
+    # If the user is just visiting the page (normal GET request)
+    tasks = Task.objects.all().order_by('-created_at') # Newest tasks first
+    
+    # Send the data to our HTML template
+    return render(request, 'tasks/index.html', {'tasks': tasks})
+    
 async def async_status_check(request):
     await asyncio.sleep(3)
     
