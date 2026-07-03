@@ -3,7 +3,9 @@ import asyncio
 from django.http import HttpResponse
 from .models import Task
 
-
+def task_list(request):
+    tasks = Task.objects.all()
+    return HttpResponse(f"<h1>Task Manager</h1><p>Total Tasks in Database: {tasks.count()}</p>")
 
 async def async_status_check(request):
     await asyncio.sleep(3)
